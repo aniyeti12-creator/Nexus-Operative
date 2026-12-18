@@ -9,6 +9,42 @@ export class NexusSupabaseService {
     this.session = this.loadSession();
   }
 
+  async init() {
+    if (!this.isConfigured()) {
+      return { configured: false, user: null };
+    }
+
+    if (this.session?.refresh_token && this.shouldRefreshSession()) {
+      try {
+        await this.refreshSession();
+      } catch {
+        // Mantenemos la sesión actual si no se puede refrescar al instante.
+      }
+    }
+
+    return {
+      configured: true,
+      user: this.getUser()
+    };
+  }
+
+  shouldRefreshSession() {
+    const expiresAt = Number(this.session?.expires_at || 0);
+    if (!expiresAt) return false;
+    const nowSec = Math.floor(Date.now() / 1000);
+    return expiresAt - nowSec < 120;
+  }
+
+  async refreshSession() {
+    if (!this.session?.refresh_token) return null;
+    const data = await this.request('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      body: JSON.stringify({ refresh_token: this.session.refresh_token })
+    });
+    this.saveSession(data);
+    return data;
+  }
+
   loadConfig() {
     let saved = null;
     try {
