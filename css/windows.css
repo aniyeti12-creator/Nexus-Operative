@@ -1,0 +1,116 @@
+.windows-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-windows);
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 320px;
+  min-height: 200px;
+  width: 620px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  pointer-events: auto;
+  transform: translate3d(80px, 60px, 0);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.window.is-active {
+  border-color: var(--border-accent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), var(--accent-glow);
+}
+
+.window.is-minimized {
+  display: none;
+}
+
+.window.is-maximized {
+  transform: translate3d(0, 0, 0) !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+}
+
+/* Barra de título */
+.window__header {
+  height: 38px;
+  padding: 0 10px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8, 13, 24, 0.82);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: grab;
+  touch-action: none;
+}
+
+.window__header:active {
+  cursor: grabbing;
+}
+
+.window__title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.window__btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.window__btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.window__btn--close:hover {
+  background: rgba(239, 68, 68, 0.85);
+  color: #fff;
+}
+
+/* Contenido */
+.window__body {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  padding: 14px;
+}
+
+/* Tirador de redimensionado esquina inferior derecha */
+.window__resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+}

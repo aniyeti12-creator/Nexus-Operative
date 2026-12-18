@@ -1,0 +1,37 @@
+:root {
+  /* Tipografía */
+  --font-ui: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Colores base (oscuro futurista) */
+  --bg-void: #060911;
+  --bg-desktop: radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(59, 130, 246, 0.16), transparent 50%),
+    linear-gradient(160deg, #070b14 0%, #0d1526 55%, #070a12 100%);
+  --surface-glass: rgba(13, 20, 36, 0.78);
+  --surface-elevated: rgba(20, 31, 54, 0.92);
+  --surface-hover: rgba(0, 240, 255, 0.12);
+
+  /* Acento luminoso personalizable */
+  --accent: #00f0ff;
+  --accent-soft: rgba(0, 240, 255, 0.22);
+  --accent-glow: 0 0 18px rgba(0, 240, 255, 0.35);
+
+  /* Texto y bordes */
+  --text-primary: #eef6ff;
+  --text-muted: #8fa3bf;
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --border-accent: rgba(0, 240, 255, 0.55);
+
+  /* Dimensiones y capas */
+  --taskbar-height: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --z-desktop: 1;
+  --z-windows: 10;
+  --z-context: 40;
+  --z-start: 50;
+  --z-taskbar: 60;
+  --z-notifications: 80;
+}

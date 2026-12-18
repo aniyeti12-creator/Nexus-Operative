@@ -1,0 +1,124 @@
+#os-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.desktop {
+  position: relative;
+  width: 100%;
+  height: calc(100% - var(--taskbar-height));
+  background: var(--bg-desktop);
+  background-size: cover;
+  background-position: center;
+  z-index: var(--z-desktop);
+}
+
+/* Rejilla de iconos */
+.desktop-icons {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 92px);
+  grid-auto-rows: 104px;
+  gap: 8px;
+  padding: 16px;
+  align-content: start;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.desktop-icon:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-subtle);
+}
+
+.desktop-icon.selected {
+  background: var(--accent-soft);
+  border-color: var(--border-accent);
+}
+
+.desktop-icon__glyph {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.desktop-icon__label {
+  font-size: 0.76rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  word-break: break-word;
+}
+
+/* Menú contextual */
+.context-menu {
+  position: fixed;
+  z-index: var(--z-context);
+  min-width: 190px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.context-menu button {
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.context-menu button:hover {
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+/* Notificaciones */
+.notifications {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--taskbar-height) + 14px);
+  z-index: var(--z-notifications);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--accent-glow);
+  font-size: 0.84rem;
+}

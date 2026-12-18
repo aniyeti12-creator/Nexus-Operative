@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Operative Beta</title>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/desktop.css" />
+  <link rel="stylesheet" href="css/windows.css" />
+  <link rel="stylesheet" href="css/taskbar.css" />
+</head>
+<body>
+  <!-- Pantalla principal del sistema operativo -->
+  <div id="os-root">
+    <!-- Escritorio -->
+    <main id="desktop" class="desktop" aria-label="Escritorio de Nexus Operative">
+      <!-- Iconos del escritorio -->
+      <div id="desktop-icons" class="desktop-icons">
+        <!-- Se generarán dinámicamente desde JS -->
+      </div>
+
+      <!-- Capa donde viven las ventanas abiertas -->
+      <div id="windows-layer" class="windows-layer"></div>
+    </main>
+
+    <!-- Menú contextual (clic derecho en el escritorio) -->
+    <div id="context-menu" class="context-menu hidden" role="menu">
+      <button data-action="new-note" role="menuitem">Nueva nota rápida</button>
+      <button data-action="open-settings" role="menuitem">Personalizar escritorio</button>
+      <button data-action="refresh" role="menuitem">Actualizar</button>
+    </div>
+
+    <!-- Menú Inicio -->
+    <aside id="start-menu" class="start-menu hidden" aria-label="Menú Inicio">
+      <div class="start-menu-header">
+        <span class="start-brand">NEXUS <strong>OPERATIVE</strong></span>
+        <span class="start-badge">BETA</span>
+      </div>
+      <div id="start-apps-grid" class="start-apps-grid">
+        <!-- Accesos rápidos a las apps -->
+      </div>
+      <div class="start-menu-footer">
+        <span id="app-limit-counter" class="limit-counter">Apps: 0 / 15</span>
+        <button id="btn-account" class="start-footer-btn">Cuenta Nexus</button>
+      </div>
+    </aside>
+
+    <!-- Barra de tareas -->
+    <footer id="taskbar" class="taskbar">
+      <div class="taskbar-left">
+        <button id="btn-start" class="start-btn" title="Menú Inicio">
+          <span class="start-dot"></span>
+          <span>Nexus</span>
+        </button>
+      </div>
+
+      <div id="taskbar-apps" class="taskbar-apps">
+        <!-- Botones de ventanas abiertas -->
+      </div>
+
+      <div class="taskbar-right">
+        <div id="tray-clock" class="tray-clock">
+          <span id="clock-time">00:00</span>
+          <span id="clock-date">18/12/2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Contenedor de notificaciones -->
+    <div id="notifications" class="notifications"></div>
+  </div>
+
+  <!-- Punto de entrada JS (ES Modules) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
